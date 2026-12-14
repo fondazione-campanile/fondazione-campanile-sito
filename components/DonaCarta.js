@@ -3,17 +3,27 @@
 import { useState } from 'react';
 
 const IMPORTI = ['10', '25', '50'];
+const IMPORTO_INIZIALE = '25';
 const MINIMO = 5;
 
 export default function DonaCarta() {
   const [mensile, setMensile] = useState(false);
-  const [importo, setImporto] = useState('25');
+  const [importo, setImporto] = useState(IMPORTO_INIZIALE);
   const [altro, setAltro] = useState('');
   const [inCorso, setInCorso] = useState(false);
   const [errore, setErrore] = useState('');
 
   const euro = Number(importo === 'altro' ? altro : importo);
   const valido = Number.isInteger(euro) && euro >= MINIMO;
+
+  // "Ogni mese" accetta solo gli importi fissi: se era scelto "Altro", si torna a quello iniziale
+  const scegliFrequenza = (ogniMese) => {
+    setMensile(ogniMese);
+    setErrore('');
+    if (ogniMese && importo === 'altro') {
+      setImporto(IMPORTO_INIZIALE);
+    }
+  };
 
   const dona = async () => {
     if (!valido) {
@@ -52,10 +62,10 @@ export default function DonaCarta() {
         <fieldset className="dona-carta__gruppo">
           <legend className="dona-carta__legenda">Frequenza</legend>
           <label className="pillola">
-            <input className="pillola__input" type="radio" name="frequenza" checked={!mensile} onChange={() => setMensile(false)} /> Una volta
+            <input className="pillola__input" type="radio" name="frequenza" checked={!mensile} onChange={() => scegliFrequenza(false)} /> Una volta
           </label>
           <label className="pillola">
-            <input className="pillola__input" type="radio" name="frequenza" checked={mensile} onChange={() => setMensile(true)} /> Ogni mese
+            <input className="pillola__input" type="radio" name="frequenza" checked={mensile} onChange={() => scegliFrequenza(true)} /> Ogni mese
           </label>
         </fieldset>
 
@@ -66,7 +76,7 @@ export default function DonaCarta() {
               <input className="pillola__input" type="radio" name="importo" checked={importo === valore} onChange={() => setImporto(valore)} /> {valore} €
             </label>
           ))}
-          <label className="pillola">
+          <label className="pillola" hidden={mensile}>
             <input className="pillola__input" type="radio" name="importo" checked={importo === 'altro'} onChange={() => setImporto('altro')} /> Altro
           </label>
         </fieldset>

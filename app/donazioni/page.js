@@ -90,16 +90,6 @@ export default function Donazioni() {
             </p>
           </section>
 
-          {/* Garanzie */}
-          <section aria-labelledby="garanzie-titolo">
-            <h2 id="garanzie-titolo" className="informativa__sottotitolo">Le nostre garanzie</h2>
-            <ul className="informativa__elenco">
-              <li><strong>Nessun utile distribuito.</strong> Gli avanzi di gestione restano nella fondazione e servono alle sue attività.</li>
-              <li><strong>Una gestione controllata.</strong> Un revisore legale vigila sulla corretta amministrazione della fondazione.</li>
-              <li><strong>Bilancio annuale.</strong> Ogni anno il Consiglio di amministrazione approva il bilancio della fondazione.</li>
-            </ul>
-          </section>
-
           <Link className="informativa__ritorno" href="/#dona">Torna al sito</Link>
         </div>
       </main>

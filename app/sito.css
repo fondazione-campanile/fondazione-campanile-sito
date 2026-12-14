@@ -1227,41 +1227,25 @@ body:has(.zoom[open]) {
 }
 
 /* ===== DONA ===== */
-.dona__layout {
-  display: grid;
-  gap: 2.5rem;
+.dona__testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
-.dona__garanzie {
-  display: grid;
-  gap: 1.25rem;
-  max-width: 45ch;
+.dona__testa .section__title,
+.dona__testa .fascia {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.dona__garanzie li {
-  position: relative;
-  padding-left: 1.5rem;
-}
-
-.dona__garanzie li::before {
-  content: "";
-  position: absolute;
-  top: 0.55em;
-  left: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  background-color: var(--avorio);
-  border-radius: 50%;
 }
 
 .dona__scheda {
   display: grid;
-  align-content: start;
   justify-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
+  max-width: 56rem;
+  margin-inline: auto;
   padding: clamp(1.5rem, 4vw, 3rem);
   text-align: center;
   background-color: var(--avorio);
@@ -1269,12 +1253,8 @@ body:has(.zoom[open]) {
   border-radius: 0.5rem;
 }
 
-.dona__nota{
-  justify-self: start;
-  text-align: left;
-}
-
 .dona__frase {
+  max-width: 40ch;
   margin: 0;
   font-family: var(--font-titoli);
   font-size: clamp(1.375rem, 2.2vw, 1.75rem);
@@ -1304,22 +1284,10 @@ body:has(.zoom[open]) {
 }
 
 .dona__nota {
-  max-width: 45ch;
-  margin: 0;
+  max-width: 60ch;
+  margin: 2rem auto 0;
   font-size: 0.875rem;
-}
-
-@media (min-width: 48rem) {
-  .dona__layout {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    column-gap: 4rem;
-  }
-
-  .dona__scheda {
-    justify-items: start;
-    text-align: left;
-  }
+  text-align: center;
 }
 
 /* ===== PAGINE SECONDARIE ===== */
